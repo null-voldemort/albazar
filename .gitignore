@@ -1,0 +1,17 @@
+node_modules/
+build/
+dist/
+dist-server/
+client/dist/
+coverage/
+data/
+backups/
+uploads/
+private-data/
+*.db
+*.db-wal
+*.db-shm
+.DS_Store
+*.log
+.env*
+!.env.example

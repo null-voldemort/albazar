@@ -1,0 +1,46 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: verify-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+          cache-dependency-path: package-lock.json
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Install locked dependencies
+        run: npm ci
+      - name: Run complete release verification
+        run: npm run verify:release
+      - name: Production deployment preflight
+        env:
+          NODE_ENV: production
+          JWT_SECRET: ci-only-secret-never-used-for-deployment-0123456789abcdef
+          ADMIN_EMAIL: ci-admin@example.invalid
+          ADMIN_PASSWORD: CI-only-Password-2026
+          COOKIE_SECURE: 'true'
+          TRUST_PROXY_HOPS: '1'
+          DB_PATH: ${{ runner.temp }}/albazar-preflight/data/albazar.db
+          BACKUPS_DIR: ${{ runner.temp }}/albazar-preflight/backups
+          UPLOADS_DIR: ${{ runner.temp }}/albazar-preflight/uploads
+          EVIDENCE_PRIVATE_DIR: ${{ runner.temp }}/albazar-preflight/evidence
+        run: npm run preflight:production
