@@ -1,5 +1,6 @@
 import {lazy, Suspense} from 'react';
 import {BrowserRouter, Route, Routes} from 'react-router-dom';
+import {ScrollToTop} from './components/common/ScrollToTop';
 import {ToastContainer} from './components/common/ToastContainer';
 import {StoreLayout} from './components/layout/StoreLayout';
 import {AuthProvider} from './context/AuthContext';
@@ -25,6 +26,7 @@ const SellerPortalApp = lazy(() => import('./pages/seller/SellerPortalApp'));
 export default function App() {
   return (
     <BrowserRouter>
+      <ScrollToTop />
       <StoreProvider>
         <AuthProvider>
           <CartProvider>

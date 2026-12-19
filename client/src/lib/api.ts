@@ -1,3 +1,8 @@
+import {toCustomerMessage} from './customerMessage';
+
+// Seller workspace keeps its detailed messages; everything else is customer-facing.
+const isCustomerFacing = (url: string) => !/^\/api\/seller/.test(url);
+
 export class ApiError extends Error {
   status: number;
   constructor(message: string, status: number) {
@@ -40,7 +45,8 @@ export async function apiFetch<T>(
     }
     if (!res.ok) {
       const message = (data as {error?: unknown} | null)?.error;
-      throw new ApiError(typeof message === 'string' && message ? message : 'Request failed.', res.status);
+      const raw = typeof message === 'string' && message ? message : 'Request failed.';
+      throw new ApiError(isCustomerFacing(url) ? toCustomerMessage(raw, res.status) : raw, res.status);
     }
     return data as T;
   }

@@ -204,7 +204,8 @@ export function AuthPage() {
           method: 'POST',
           body: JSON.stringify({identifier: cleanId}),
         });
-        setInfo(res.message);
+        void res;
+        setInfo('If an account matches the details you entered, we will send recovery instructions to its registered contact. If you do not receive them, please contact support.');
       } else if (mode === 'reset') {
         const res = await apiFetch<{message: string}>('/api/auth/reset-password', {
           method: 'POST',
