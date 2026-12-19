@@ -1,0 +1,30 @@
+Options -Indexes
+DirectoryIndex index.html
+
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set X-Permitted-Cross-Domain-Policies "none"
+  Header always set Strict-Transport-Security "max-age=31536000"
+</IfModule>
+
+# The public marketplace must never serve the legacy administrator application.
+# Keep this rule above the SPA fallback. /api/admin remains an API path and is not blocked.
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteRule ^admin(?:/.*)?$ - [R=404,L,NC]
+
+  RewriteCond %{REQUEST_FILENAME} -f [OR]
+  RewriteCond %{REQUEST_FILENAME} -d
+  RewriteRule ^ - [L]
+  RewriteRule ^ index.html [L]
+</IfModule>
+
+# Always revalidate the HTML shell so a deployment cannot leave stale route chunks cached.
+<FilesMatch "^index\.html$">
+  <IfModule mod_headers.c>
+    Header always set Cache-Control "no-store, no-cache, must-revalidate, private"
+    Header always set Pragma "no-cache"
+  </IfModule>
+</FilesMatch>

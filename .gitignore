@@ -1,0 +1,92 @@
+
+# Dependencies
+node_modules/
+
+# Build outputs
+build/
+dist/
+dist-server/
+dist-control/
+client/dist/
+coverage/
+.vite/
+.turbo/
+.cache/
+.next/
+
+# Application runtime data (database, uploads, backups, private evidence)
+storage/
+data/
+backups/
+uploads/
+private-data/
+secrets/
+
+# Database files and SQLite journals
+*.db
+*.db-wal
+*.db-shm
+*.db-journal
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+*.sqlite-journal
+*.sqlite3
+*.sqlite3-wal
+*.sqlite3-shm
+*.sqlite3-journal
+
+# Environment variables
+.env*
+!.env.example
+
+# Logs and runtime files
+*.log
+*.pid
+*.pid.lock
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+
+# Private keys and certificates
+*.pem
+*.key
+*.p12
+*.pfx
+*.ppk
+*.jks
+*.keystore
+id_rsa
+id_ed25519
+id_ecdsa
+id_dsa
+
+# Local-only developer tooling (tests, verify scripts, API docs) - never committed or deployed
+dev/
+
+# Deployment archives
+.deploy-out/
+deploy-out/
+*.zip
+
+# TypeScript and frontend caches
+*.tsbuildinfo
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+
+# Operating system files (incl. Windows 'Zone.Identifier' download markers)
+*:Zone.Identifier
+*Zone.Identifier
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Editor temporary files
+*.swp
+*.swo
+*~
